@@ -1,0 +1,7 @@
+// This web application was created and published by Mr. G. Paviesh at Jothi Vidhyalaya Matric. Hr. Sec. School
+{
+  "name": "Jothi Vidhyalaya Matric. Hr. Sec. School",
+  "description": "Jothi Vidhyalaya Matric. Hr. Sec. School, Siddhar koil Road, Elampillai, Salem - 637502. Featuring official report cards, parent portal, attendance tracking, and marksheet management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

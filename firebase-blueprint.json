@@ -1,0 +1,167 @@
+{
+  "entities": {
+    "Student": {
+      "title": "Student",
+      "description": "Represents a student record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "rollNo": { "type": "string" },
+        "regNo": { "type": "string" },
+        "name": { "type": "string" },
+        "className": { "type": "string" },
+        "section": { "type": "string" },
+        "dob": { "type": "string" },
+        "gender": { "type": "string" },
+        "bloodGroup": { "type": "string" },
+        "fatherName": { "type": "string" },
+        "motherName": { "type": "string" },
+        "contactPhone": { "type": "string" },
+        "altPhone": { "type": "string" },
+        "email": { "type": "string" },
+        "address": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "terms": { "type": "object" },
+        "customExamMarks": { "type": "object" },
+        "attendance": { "type": "object" },
+        "quickNotes": { "type": "array" }
+      },
+      "required": ["id", "rollNo", "regNo", "name"]
+    },
+    "Circular": {
+      "title": "Circular",
+      "description": "Stores school circulars.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "date": { "type": "string" },
+        "content": { "type": "string" },
+        "isImportant": { "type": "boolean" },
+        "publisherName": { "type": "string" },
+        "targetAudience": { "type": "string" }
+      },
+      "required": ["id", "title"]
+    },
+    "TeacherAccount": {
+      "title": "TeacherAccount",
+      "description": "Stores teacher accounts.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "teacherId": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "originalPhone": { "type": "string" },
+        "roleType": { "type": "string" },
+        "department": { "type": "string" },
+        "assignedClass": { "type": "string" },
+        "assignedSection": { "type": "string" },
+        "assignedSubjects": { "type": "array" },
+        "pin": { "type": "string" },
+        "designation": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "photoUrl": { "type": "string" }
+      },
+      "required": ["id", "pin", "name"]
+    },
+    "AdminAccount": {
+      "title": "AdminAccount",
+      "description": "Stores admin accounts.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "username": { "type": "string" },
+        "passwordPin": { "type": "string" },
+        "role": { "type": "string" },
+        "phone": { "type": "string" },
+        "email": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "addedBy": { "type": "string" }
+      },
+      "required": ["id", "username", "passwordPin"]
+    },
+    "ExamScheduleItem": {
+      "title": "ExamScheduleItem",
+      "description": "Stores exam schedules.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "examName": { "type": "string" },
+        "className": { "type": "string" },
+        "subject": { "type": "string" },
+        "examDate": { "type": "string" },
+        "examTime": { "type": "string" },
+        "portionDetails": { "type": "string" },
+        "roomNo": { "type": "string" },
+        "createdBy": { "type": "string" }
+      },
+      "required": ["id", "examName"]
+    },
+    "GalleryImage": {
+      "title": "GalleryImage",
+      "description": "Stores photos uploaded to the gallery.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "url": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "uploadedAt": { "type": "string" },
+        "uploadedBy": { "type": "string" }
+      },
+      "required": ["id", "url"]
+    },
+    "SchoolInfo": {
+      "title": "SchoolInfo",
+      "description": "Singleton for school information.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "tagline": { "type": "string" },
+        "affiliation": { "type": "string" },
+        "address": { "type": "string" },
+        "district": { "type": "string" },
+        "pincode": { "type": "string" },
+        "phones": { "type": "array" },
+        "emails": { "type": "array" },
+        "website": { "type": "string" },
+        "chairman": { "type": "object" },
+        "principal": { "type": "object" }
+      }
+    }
+  },
+  "firestore": {
+    "/students/{studentId}": {
+      "schema": "Student",
+      "description": "Main collection storing student profile data"
+    },
+    "/circulars/{circularId}": {
+      "schema": "Circular",
+      "description": "Main collection storing circulars"
+    },
+    "/teachers/{teacherId}": {
+      "schema": "TeacherAccount",
+      "description": "Main collection storing teacher accounts"
+    },
+    "/admins/{adminId}": {
+      "schema": "AdminAccount",
+      "description": "Main collection storing admin accounts"
+    },
+    "/examSchedules/{scheduleId}": {
+      "schema": "ExamScheduleItem",
+      "description": "Main collection storing exam schedules"
+    },
+    "/galleryImages/{imageId}": {
+      "schema": "GalleryImage",
+      "description": "Main collection storing gallery images"
+    },
+    "/schoolConfig/info": {
+      "schema": "SchoolInfo",
+      "description": "Singleton document storing school info"
+    }
+  }
+}

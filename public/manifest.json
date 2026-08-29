@@ -1,0 +1,17 @@
+{
+  "name": "Jothi Vidhyalaya Matriculation Higher Secondary School",
+  "short_name": "JVMHSS",
+  "description": "Jothi Vidhyalaya Matric Hr. Sec. School, Elampillai, Salem portal featuring automated report cards, parent portal, attendance tracking, and teacher mark entry dashboard.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1e3a8a",
+  "theme_color": "#1e3a8a",
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "192x192 512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

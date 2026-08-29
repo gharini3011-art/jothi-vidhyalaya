@@ -1,0 +1,11 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // For this prototype, allow all read and write access to migrate from localStorage easily.
+    // In production, you would map the app's internal role-based auth to Firebase Auth 
+    // and secure these rules using request.auth.
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}
