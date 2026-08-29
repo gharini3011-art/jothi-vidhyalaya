@@ -16,6 +16,25 @@ import { MobileBottomDock } from './components/MobileBottomDock';
 
 const MainContent: React.FC = () => {
   const { activeTab, userRole } = useSchool();
+  const [isOnline, setIsOnline] = useState<boolean>(navigator.onLine);
+  const [showOfflineBanner, setShowOfflineBanner] = useState<boolean>(!navigator.onLine);
+
+  React.useEffect(() => {
+    const handleOnline = () => {
+      setIsOnline(true);
+      setShowOfflineBanner(false);
+    };
+    const handleOffline = () => {
+      setIsOnline(false);
+      setShowOfflineBanner(true);
+    };
+    window.addEventListener('online', handleOnline);
+    window.addEventListener('offline', handleOffline);
+    return () => {
+      window.removeEventListener('online', handleOnline);
+      window.removeEventListener('offline', handleOffline);
+    };
+  }, []);
 
   const [authModalOpen, setAuthModalOpen] = useState(false);
 
@@ -25,6 +44,19 @@ const MainContent: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-transparent flex flex-col font-sans antialiased selection:bg-amber-400 selection:text-blue-950 pb-16 md:pb-0 print:pb-0 print:bg-white">
+      {showOfflineBanner && (
+        <div className="bg-amber-500 text-slate-950 px-4 py-2 text-xs font-bold text-center flex items-center justify-center gap-2 shadow-sm z-50 print:hidden">
+          <span>⚠️ You are currently offline. Changes are saved locally and will auto-sync when connection is restored.</span>
+          <button 
+            type="button" 
+            onClick={() => setShowOfflineBanner(false)}
+            className="underline text-[10px] uppercase font-black hover:opacity-75 cursor-pointer ml-2"
+          >
+            Dismiss
+          </button>
+        </div>
+      )}
+
       {/* Top Header */}
       <Header 
         onOpenAuthModal={handleOpenAuth} 
